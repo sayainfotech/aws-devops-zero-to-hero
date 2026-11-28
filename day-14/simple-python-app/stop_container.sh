@@ -2,4 +2,6 @@
 set -e
 
 # Stop the running container (if any)
-echo "Hi"
+containerID=$(docker ps | awk -F" " '{print $1}' | tail -n +2)
+
+docker rm -f $containerID
