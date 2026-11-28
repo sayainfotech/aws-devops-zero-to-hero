@@ -8,4 +8,3 @@ docker rm -f $containerID
 
 
 
-
