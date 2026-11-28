@@ -1,10 +1,19 @@
 #!/bin/bash
 set -e
 
-# Stop the running container (if any)
-containerID=$(docker ps | awk -F" " '{print $1}' | tail -n +2)
+# Get running container IDs
+containerID=$(docker ps -q)
 
-docker rm -f $containerID
+# Stop and remove containers if any exist
+if [ -n "$containerID" ]; then
+    echo "Removing running containers..."
+    docker rm -f $containerID
+else
+    echo "No running containers found."
+fi
+
+echo "Container cleanup completed."
+
 
 
 
